@@ -1,0 +1,127 @@
+import { z } from 'zod';
+import {
+  defineEntity,
+  prioritySchema,
+  projectTypeSchema,
+  zDate,
+  zFk,
+  zInt,
+  zMoney,
+  zText,
+  zTime,
+  zTimestamp,
+} from './common';
+
+export const PROJECT_STATUSES = [
+  'a_planifier',
+  'mesures',
+  'en_production',
+  'pret_pose',
+  'en_pose',
+  'termine',
+  'sav',
+  'annule',
+] as const;
+export const PROJECT_STATUS_LABELS: Record<(typeof PROJECT_STATUSES)[number], string> = {
+  a_planifier: 'À planifier',
+  mesures: 'Prise de mesures',
+  en_production: 'En production',
+  pret_pose: 'Prêt pour la pose',
+  en_pose: 'En pose',
+  termine: 'Terminé',
+  sav: 'SAV',
+  annule: 'Annulé',
+};
+
+export const projects = defineEntity({
+  table: 'projects',
+  label: { one: 'Projet', many: 'Projets' },
+  resource: 'projects',
+  shape: {
+    code: zText(),
+    name: zText().min(2),
+    client_id: zFk('clients'),
+    order_id: zFk('orders').nullable(),
+    quote_id: zFk('quotes').nullable(),
+    type: projectTypeSchema,
+    status: z.enum(PROJECT_STATUSES).default('a_planifier'),
+    manager_id: zFk('employees').nullable(),
+    site_address: zText(),
+    city: zText().default('Lomé'),
+    planned_start: zDate().nullable(),
+    planned_end: zDate().nullable(),
+    actual_start: zDate().nullable(),
+    actual_end: zDate().nullable(),
+    sale_amount: zMoney().default(0),
+    estimated_cost: zMoney().default(0),
+    material_cost: zMoney().default(0),
+    labor_cost: zMoney().default(0),
+    subcontract_cost: zMoney().default(0),
+    transport_cost: zMoney().default(0),
+    progress: zInt().min(0).max(100).default(0),
+    notes: zText().nullable(),
+  },
+  search: ['code', 'name', 'site_address'],
+  indexes: ['status', 'type', 'planned_start', 'planned_end'],
+  unique: ['code'],
+});
+
+export const projectTasks = defineEntity({
+  table: 'project_tasks',
+  label: { one: 'Tâche', many: 'Tâches' },
+  resource: 'projects',
+  shape: {
+    project_id: zFk('projects'),
+    title: zText().min(2),
+    status: z.enum(['a_faire', 'en_cours', 'fait']).default('a_faire'),
+    assignee_id: zFk('employees').nullable(),
+    start_date: zDate().nullable(),
+    due_date: zDate().nullable(),
+    depends_on_id: zFk('project_tasks').nullable(),
+    position: zInt().nonnegative().default(0),
+  },
+  search: ['title'],
+});
+
+export const installations = defineEntity({
+  table: 'installations',
+  label: { one: 'Pose', many: 'Poses' },
+  resource: 'projects',
+  shape: {
+    project_id: zFk('projects'),
+    team_lead_id: zFk('employees').nullable(),
+    team_member_ids: z.array(z.string().uuid()).default([]),
+    vehicle: zText().nullable(),
+    scheduled_date: zDate(),
+    start_time: zTime().nullable(),
+    status: z.enum(['planifiee', 'en_cours', 'terminee', 'reportee']).default('planifiee'),
+    reception_signed_at: zTimestamp().nullable(),
+    signed_by: zText().nullable(),
+    signature_path: zText().nullable(),
+    reserves: zText().nullable(),
+  },
+  indexes: ['scheduled_date', 'status'],
+});
+
+export const afterSalesTickets = defineEntity({
+  table: 'after_sales_tickets',
+  label: { one: 'Ticket SAV', many: 'Tickets SAV' },
+  resource: 'sav',
+  shape: {
+    number: zText(),
+    project_id: zFk('projects').nullable(),
+    client_id: zFk('clients'),
+    title: zText().min(2),
+    description: zText().nullable(),
+    status: z.enum(['ouvert', 'planifie', 'en_cours', 'resolu', 'clos']).default('ouvert'),
+    priority: prioritySchema.default('normale'),
+    under_warranty: z.boolean().default(true),
+    opened_at: zDate(),
+    resolved_at: zDate().nullable(),
+    cost: zMoney().default(0),
+    assigned_to: zFk('employees').nullable(),
+  },
+  search: ['number', 'title'],
+  indexes: ['status'],
+  unique: ['number'],
+});

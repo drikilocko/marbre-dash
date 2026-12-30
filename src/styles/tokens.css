@@ -1,0 +1,100 @@
+/*
+ * Tokens du design system Artech Marbrerie.
+ * Valeurs HSL sans hsl() pour permettre l'opacité Tailwind (bg-primary/20).
+ * Sombre = défaut (noir anthracite + or). Clair = fond travertin.
+ */
+:root,
+.dark {
+  --background: 228 22% 3%; /* noir très profond #060709 */
+  --surface: 226 14% 8%; /* #121419 */
+  --foreground: 40 20% 91%; /* blanc Carrare #EDEAE4 */
+  --card: 223 15% 10%;
+  --card-foreground: 40 20% 91%;
+  --popover: 223 15% 9%;
+  --popover-foreground: 40 20% 91%;
+  --primary: 39 46% 61%; /* or / laiton #C9A96E */
+  --primary-foreground: 225 15% 5%;
+  --primary-ink: 39 52% 66%;
+  --secondary: 223 12% 15%;
+  --secondary-foreground: 40 20% 91%;
+  --muted: 223 12% 13%;
+  --muted-foreground: 225 8% 63%;
+  --accent: 223 12% 16%;
+  --accent-foreground: 40 20% 91%;
+  --border: 228 9% 15%;
+  --input: 228 9% 19%;
+  --ring: 39 46% 61%;
+  --carrare: 40 20% 91%;
+  --success: 154 69% 55%; /* #3DDC97 */
+  --success-foreground: 225 15% 5%;
+  --danger: 0 100% 68%; /* #FF5C5C */
+  --danger-foreground: 225 15% 5%;
+  --warning: 38 90% 61%; /* #F5B544 */
+  --warning-foreground: 225 15% 5%;
+  --info: 220 82% 65%; /* #5B8DEF */
+  --info-foreground: 225 15% 5%;
+  --chart-1: 39 46% 61%;
+  --chart-2: 220 82% 65%;
+  --chart-3: 154 69% 55%;
+  --chart-4: 38 90% 61%;
+  --chart-5: 280 50% 68%;
+  --chart-6: 40 20% 80%;
+  --shadow: 225 30% 2%;
+  --glass-bg: 0 0% 100% / 0.035; /* ≈ #ffffff09 */
+  --glass-border: 0 0% 100% / 0.06; /* ≈ #ffffff0f */
+  --glass-highlight: 0 0% 100% / 0.05;
+  /* Panneau latéral : anthracite translucide, plus clair que le fond. */
+  --sidebar-bg: 228 8% 10% / 0.72;
+  --sidebar-border: 0 0% 100% / 0.06;
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --sidebar-width: 272px;
+  --sidebar-collapsed: 76px;
+  --topbar-height: 64px;
+  --tabbar-height: 64px;
+  color-scheme: dark;
+}
+
+.light {
+  --background: 38 31% 95%; /* travertin #F6F3EE */
+  --surface: 36 25% 91%;
+  --foreground: 225 15% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 225 15% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 225 15% 10%;
+  --primary: 39 46% 58%;
+  --primary-foreground: 225 15% 6%;
+  --primary-ink: 36 48% 34%;
+  --secondary: 36 20% 89%;
+  --secondary-foreground: 225 15% 10%;
+  --muted: 36 20% 91%;
+  --muted-foreground: 225 8% 38%;
+  --accent: 36 22% 88%;
+  --accent-foreground: 225 15% 10%;
+  --border: 34 16% 82%;
+  --input: 34 14% 78%;
+  --ring: 36 48% 42%;
+  --carrare: 40 20% 91%;
+  --success: 154 62% 32%;
+  --success-foreground: 0 0% 100%;
+  --danger: 0 72% 48%;
+  --danger-foreground: 0 0% 100%;
+  --warning: 32 90% 40%;
+  --warning-foreground: 0 0% 100%;
+  --info: 220 70% 48%;
+  --info-foreground: 0 0% 100%;
+  --chart-1: 36 48% 46%;
+  --chart-2: 220 70% 52%;
+  --chart-3: 154 62% 36%;
+  --chart-4: 32 90% 46%;
+  --chart-5: 280 45% 52%;
+  --chart-6: 225 10% 40%;
+  --shadow: 30 20% 40%;
+  --glass-bg: 0 0% 100% / 0.72;
+  --glass-border: 225 15% 10% / 0.08;
+  --glass-highlight: 0 0% 100% / 0.6;
+  --sidebar-bg: 36 22% 90% / 0.78;
+  --sidebar-border: 225 15% 10% / 0.07;
+  color-scheme: light;
+}

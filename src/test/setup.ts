@@ -1,0 +1,53 @@
+import 'fake-indexeddb/auto';
+import '@testing-library/jest-dom/vitest';
+
+// Polyfills jsdom pour Radix / cmdk / framer-motion.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
+if (typeof window !== 'undefined') {
+  window.matchMedia ??= ((query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+  Element.prototype.scrollIntoView ??= () => {};
+}
+
+// Node ≥ 22 expose un `localStorage` expérimental (undefined sans --localstorage-file)
+// qui masque celui de jsdom : on installe un stockage mémoire conforme.
+function memoryStorage(): Storage {
+  const map = new Map<string, string>();
+  return {
+    get length() {
+      return map.size;
+    },
+    clear: () => map.clear(),
+    getItem: (k) => (map.has(k) ? map.get(k)! : null),
+    key: (i) => [...map.keys()][i] ?? null,
+    removeItem: (k) => void map.delete(k),
+    setItem: (k, v) => void map.set(k, String(v)),
+  };
+}
+for (const name of ['localStorage', 'sessionStorage'] as const) {
+  let ok = false;
+  try {
+    ok = typeof globalThis[name]?.getItem === 'function';
+  } catch {
+    ok = false;
+  }
+  if (!ok)
+    Object.defineProperty(globalThis, name, {
+      value: memoryStorage(),
+      configurable: true,
+      writable: true,
+    });
+}
